@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JK Track | Client Portal - OBO Mandaue</title>
+    <style>
+        :root {
+            --obo-blue: #003366;
+            --obo-gold: #ffcc00;
+            --light-bg: #f8f9fa;
+            --text-dark: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--obo-blue);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid var(--obo-gold);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .welcome-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        /* The Progress Section */
+        .status-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--obo-blue);
+        }
+
+        .progress-wrapper {
+            background: #e9ecef;
+            border-radius: 50px;
+            height: 35px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #004080, #007bff);
+            height: 100%;
+            width: 25%; /* Initial Stage: Technical Review */
+            transition: width 1.5s cubic-bezier(0.1, 0.7, 1.0, 0.1);
+        }
+
+        .milestones {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Document Checklist */
+        .checklist {
+            margin-top: 30px;
+            text-align: left;
+            background: #fffdf5;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ffeeba;
+        }
+
+        .checklist h3 { margin-top: 0; color: #856404; }
+        .check-item { display: flex; align-items: center; margin-bottom: 10px; }
+        .check-item.done::before { content: "✅"; margin-right: 10px; }
+        .check-item.pending::before { content: "⏳"; margin-right: 10px; }
+
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h2 style="margin:0;">JK Track</h2>
+        <small>Mandaue City OBO Portal</small>
+    </div>
+    <div class="notification-bell">
+        Notifications 🔔 <span class="badge">1</span>
+    </div>
+</header>
+
+<div class="container">
+    <div class="welcome-card">
+        <h3>Welcome, Mr. James Alqueza</h3>
+        <p><strong>Reference No:</strong> OBO-2026-X892</p>
+    </div>
+
+    <div class="status-card">
+        <div class="progress-label">
+            <span>Current Progress</span>
+            <span>25% Complete</span>
+        </div>
+        <div class="progress-wrapper">
+            <div class="progress-fill"></div>
+        </div>
+        <div class="milestones">
+            <span>Intake</span>
+            <span>Review</span>
+            <span>Correction</span>
+            <span>Final Check</span>
+            <span>Approved</span>
+        </div>
+
+        <div style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px;">
+            <h4 style="color: var(--obo-blue); margin-bottom: 5px;">Stage 2: Technical Review</h4>
+            <p style="color: #555;">Your construction plans are currently being evaluated by the Assigned Structural Engineer.</p>
+        </div>
+
+        <div class="checklist">
+            <h3>Document Checklist Status</h3>
+            <div class="check-item done">Unified Application Form</div>
+            <div class="check-item done">Architectural Plans (5 Sets)</div>
+            <div class="check-item done">Proof of Ownership (TCT)</div>
+            <div class="check-item pending">Fire Safety Inspection Certificate (Processing)</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 JK Track Research Team | OBO Mandaue City <br>
+    <em>Building a safer and more transparent city.</em>
+</footer>
+
+<script>
+    // Simple logic to simulate real-time update if you want to show it off
+    window.onload = () => {
+        console.log("JK Track Client Side Loaded");
+        // You can use this function to change the bar during your presentation
+        // updateClientProgress(50);
+    };
+
+    function updateClientProgress(amount) {
+        document.querySelector('.progress-fill').style.width = amount + '%';
+    }
+</script>
+
+</body>
+</html>
